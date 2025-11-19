@@ -3,13 +3,10 @@ STEPS = step0_repl step1_read_print step2_eval step3_env step4_if_fn_do step5_tc
 
 all: $(STEPS)
 
-zig_opts += --release=safe
-zig_opts += -Doptimize=Debug
 $(STEPS):
-	zig build $(zig_opts) -Dname=$@ -Droot_source_file=$@.zig
+	zig build $@
 
 .PHONY: all $(STEPS) clean
 
 clean:
-	rm -fr .zig-cache/ zig-out/
-	rm -f *~
+	rm -rf .zig-cache/ zig-out/
